@@ -3,6 +3,8 @@
 #include <xc.h>
 #include "BOARD.h"
 
+#define PART_1 0 //change PART_1 to 1 if WANT to run part 1, else to run part 2 make PART_1 0
+
 void part_1(void);
 void part_2(int delay);
 void NOP_delay_5ms(int NOPS);
@@ -143,7 +145,7 @@ int main(void){
     LATECLR = 0xFF; //this ensures that there is no LED still on from the last time the project ran. 0xFF because rightmost 8 pints control LEDS
 //    LATEbits.LATE7 = 1;
     
-    while(1){
+//    while(1){
 //        part_1();
         
 //        testing delays
@@ -158,7 +160,19 @@ int main(void){
 //        NOP_delay_5ms(delay_val);
         
         //5000 is 5ms delay
-        int five_ms = 5000;
-        part_2(five_ms * 50);
+//        int five_ms = 5000;
+//        part_2(five_ms * 50);
+//  }
+    
+    //if PART_1 is 1, part_1 will be ran
+    //else if PART_1 is 0, part_2 will be ran
+#if PART_1
+    while(1){
+        part_1();
     }
+#else
+    int five_ms = 5000;
+    part_2(five_ms * 50);
+#endif
+    
 }
